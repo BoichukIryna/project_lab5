@@ -1,0 +1,9 @@
+{% extends "main/base.html" %}
+
+{% block title %}Доступ заборонено{% endblock %}
+{% block header %}⛔ Доступ заборонено{% endblock %}
+
+{% block content %}
+<p style="color: red;">{{ message|default:"У вас немає прав для перегляду цієї сторінки." }}</p>
+<a href="/">🔙 Повернутися на головну</a>
+{% endblock %}

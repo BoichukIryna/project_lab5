@@ -1,0 +1,48 @@
+{% extends "main/base.html" %}
+
+{% block title %}Договори{% endblock %}
+{% block header %}Список договорів страхування{% endblock %}
+
+{% block content %}
+<h3>Клієнт: {{ current_client.name }}</h3>
+
+<a href="{% url 'contract_create' client_id=current_client.id %}">➕ Додати договір</a>
+
+<table border="1" cellpadding="8" style="margin-top: 20px; width: 100%;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Клієнт</th>
+            <th>Тип</th>
+            <th>Сума страхування</th>
+            <th>Щомісячний платіж</th>
+            <th>Дата початку</th>
+            <th>Дата закінчення</th>
+            <th>Статус</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contract in contracts %}
+        <tr>
+            <td>{{ contract.id }}</td>
+            <td>{{ contract.client.name }}</td>
+            <td>{{ contract.get_contract_type_display }}</td>
+            <td>{{ contract.sum_insured }} грн</td>
+            <td>{{ contract.monthly_premium }} грн</td>
+            <td>{{ contract.start_date }}</td>
+            <td>{{ contract.end_date }}</td>
+            <td>{% if contract.is_active %}✅ Активний{% else %}❌ Неактивний{% endif %}</td>
+            <td>
+                <a href="{% url 'contract_edit' id=contract.id client_id=current_client.id %}">✏️ Редагувати</a> |
+                <a href="{% url 'contract_delete' id=contract.id client_id=current_client.id %}" onclick="return confirm('Видалити договір?')">🗑️ Видалити</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">Немає договорів</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/">🔙 На головну</a>
+{% endblock %}

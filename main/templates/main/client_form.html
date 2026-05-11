@@ -1,0 +1,13 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block header %}{{ title }}{% endblock %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">💾 Зберегти</button>
+    <a href="{% url 'client_list' %}">⬅ Назад</a>
+</form>
+{% endblock %}
